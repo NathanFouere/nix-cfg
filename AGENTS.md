@@ -8,7 +8,7 @@ Personal NixOS configuration (flakes + home-manager). Comments in code are in En
 - `hosts/<host>/configuration.nix` — host entry point: lists the system modules it imports, users, host-specific values. `hardware-configuration.nix` is generated, don't edit it.
 - `modules/system/common/` — shared by every host (desktops and servers).
 - `modules/system/normal/` — desktop/laptop only (`prog.nix` = dev tools, `niri.nix`, `stylix.nix`, …).
-- `modules/system/server/` — servers (k3s, zfs, nfs, monitoring, bastion).
+- `modules/system/server/` — servers (k3s, zfs, nfs, cloudflared).
 - `home/home-perso.nix`, `home/home-server.nix` — home-manager entry points, they import `modules/home/*.nix`.
 - `modules/home/` — user-level config (niri, noctalia, zed, ghostty, …).
 - `secrets/*.age` — agenix secrets, never decrypt or print them.
@@ -63,5 +63,6 @@ sudo nixos-rebuild switch --flake .#<host>                                # loca
 nix run github:serokell/deploy-rs -- .                                    # all servers
 nix run github:serokell/deploy-rs -- --targets .#thinkcentre-1 .#thinkcentre-2
 ```
+
 
 The Raspberry Pi is aarch64: add `--remote-build` if the local machine can't build for it.

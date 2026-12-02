@@ -27,7 +27,6 @@
   ];
 
   networking.hostName = "laptop-travail";
-  custom.ssh.bastionIp = "100.90.231.15";
 
   age.secrets.tailscale-oauth-id.file = ../../secrets/tailscale-oauth-id.age;
   age.secrets.tailscale-oauth-key.file = ../../secrets/tailscale-oauth-key.age;

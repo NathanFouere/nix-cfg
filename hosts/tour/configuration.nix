@@ -29,7 +29,6 @@
   ];
 
   networking.hostName = "tour";
-  custom.ssh.bastionIp = "192.168.1.23";
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -50,7 +49,6 @@
 
   users.users.nathanf.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE/W4/ioRVmnittNFSscL1GdZF7qFy2RtaizNvcHjFZO nathanfouere@tutanota.com" # laptop
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM6+xOLTc6bWDHw9jq9TXA1Sbp29Q23n5J8dUA+A7iMQ nathanfouere@tutanota.com" # raspberry-pi3-1
   ];
 
   # Allow building aarch64-linux (ARM)
