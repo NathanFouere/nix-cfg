@@ -16,7 +16,7 @@
 }:
 {
   pkgs = import nixpkgs { system = "x86_64-linux"; };
-  restartIfChanged = false;
+  restartIfChanged = true;
 
   config = {
     imports = [
@@ -37,7 +37,7 @@
       }
       # Pour donner accès aux secrets
       {
-        source = "/run/agenix";
+        source = "/run/agenix-vm";
         mountPoint = "/run/agenix";
         tag = "agenix";
         proto = "virtiofs";
@@ -313,6 +313,37 @@
     // (
       if isServer then
         {
+          # Secret BasicAuth du dashboard Traefik (middleware dashboard-auth), mot de passe géré via agenix
+          # cf . https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/basicauth/
+          create-traefik-dashboard-secret = {
+            description = "Create Traefik dashboard BasicAuth secret";
+            after = [ "k3s.service" ];
+            wants = [ "k3s.service" ];
+            wantedBy = [ "multi-user.target" ];
+            environment = {
+              KUBECONFIG = "/etc/rancher/k3s/k3s.yaml";
+            };
+            script = ''
+              # Wait for k3s to be ready
+              echo "Waiting for k3s to be ready..."
+              while ! ${pkgs.kubectl}/bin/kubectl get nodes >/dev/null 2>&1; do
+                  sleep 2
+              done
+
+              ${pkgs.kubectl}/bin/kubectl create secret generic dashboard-auth-secret \
+                --from-literal=username=admin \
+                --from-literal=password="$(cat /run/agenix/traefik-dashboard-pswd)" \
+                --type=kubernetes.io/basic-auth \
+                --namespace=kube-system \
+                --dry-run=client -o yaml | ${pkgs.kubectl}/bin/kubectl apply -f -
+            '';
+            serviceConfig = {
+              Type = "oneshot";
+              RemainAfterExit = true;
+              User = "root";
+            };
+          };
+
           # Services Kubernetes (server uniquement)
           # cf . https://fluxoperator.dev/docs/guides/install/
           flux-operator-install = {

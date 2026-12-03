@@ -24,6 +24,7 @@
     ../../modules/system/common/ssh-client.nix
     ../../modules/system/common/tailscale.nix
     ../../modules/system/normal/k8s-management.nix
+    ../../modules/system/normal/deploy.nix
   ];
 
   networking.hostName = "laptop-travail";
