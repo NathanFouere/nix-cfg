@@ -21,7 +21,7 @@ Personal NixOS configuration (flakes + home-manager). Comments in code are in En
 - Secrets: agenix, used inline as `$(cat ${config.age.secrets.<name>.path})` in a small `writeShellScript` (see `modules/system/common/tailscale.nix`).
 - Check option names against the pinned version (nixos MCP, or the flake input's source) — don't guess.
 - Add a short comment with a link when an option comes from upstream docs, like the existing modules do.
-- Never commit, `nixos-rebuild switch` or deploy unless asked.
+- You may run `sudo nixos-rebuild switch --flake .#<host>` on the local machine to apply a change. Never commit or deploy to the servers unless asked.
 
 ## Validate a change
 
@@ -56,7 +56,9 @@ grim -o eDP-1 /tmp/shots/laptop.png   # a single output (names: `niri msg output
 
 The full capture is large: shrink or crop it before reading (`nix-shell -p imagemagick --run 'magick in.png -resize 1800x out.png'`, or `-crop WxH+X+Y` to zoom). Screenshots can show private content: keep them in `/tmp`, never commit or send them anywhere.
 
-## Apply (only when the user asks)
+## Apply
+
+Local rebuild: allowed without asking. Deploying to the servers: only when the user asks.
 
 ```sh
 sudo nixos-rebuild switch --flake .#<host>                                # local machine

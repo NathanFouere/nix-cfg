@@ -43,6 +43,19 @@
           }
         ];
       }
+      {
+        profile.name = "lenovo-right";
+        profile.outputs = [
+          {
+            criteria = "eDP-1";
+            position = "0,576";
+          }
+          {
+            criteria = "Lenovo Group Limited P27QD-40 VNAC8ZN8";
+            position = "1536,0";
+          }
+        ];
+      }
     ];
   };
 
