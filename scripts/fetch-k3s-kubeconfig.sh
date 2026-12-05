@@ -7,7 +7,6 @@
 THINKCENTRE_HOST="admin@thinkcentre-1"
 K3S_VM_NAME="vm-k3s-s"
 K3S_SERVER_IP="192.168.1.211"
-K3S_SERVER_PORT="6443"
 KUBECONFIG_LOCAL_PATH="$HOME/.kube/config"
 KUBECONFIG_PATH="/etc/rancher/k3s/k3s.yaml"
 
@@ -20,11 +19,8 @@ mkdir -p "$HOME/.kube"
 echo "Copying k3s.yaml from $K3S_VM_NAME VM..."
 ssh "$THINKCENTRE_HOST" "ssh  root@$K3S_SERVER_IP 'cat $KUBECONFIG_PATH'" > "$KUBECONFIG_LOCAL_PATH"
 
-# Modify the kubeconfig to point to the correct server
-echo "Modifying kubeconfig server address..."
-
-# Replace server URL with the external IP (sometimes it's localhost in the VM)
-sed -i "s|server: https://127.0.0.1:6443|server: https://$K3S_SERVER_IP:$K3S_SERVER_PORT|g" "$KUBECONFIG_LOCAL_PATH"
+# The kubeconfig keeps server: https://127.0.0.1:6443, the API is reached through the
+# k3s-api-tunnel user service (cf . modules/system/normal/k8s-management.nix)
 
 # Set proper permissions
 chmod 600 "$KUBECONFIG_LOCAL_PATH"
