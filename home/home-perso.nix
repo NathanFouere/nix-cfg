@@ -19,6 +19,7 @@
     ../modules/home/screenshot.nix
     ../modules/home/ai.nix
     ../modules/home/siyuan-backup.nix
+    ../modules/home/anki.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
