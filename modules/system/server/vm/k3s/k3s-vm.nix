@@ -143,6 +143,11 @@
       extraFlags = toString (
         [
           "--debug"
+          # cf. https://kubernetes.io/docs/concepts/architecture/garbage-collection/#container-image-lifecycle
+          # cf. https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/ (--image-gc-high-threshold, --image-gc-low-threshold)
+          # cf. https://docs.k3s.io/cli/agent#customized-flags (--kubelet-arg)
+          "--kubelet-arg=image-gc-high-threshold=70"
+          "--kubelet-arg=image-gc-low-threshold=50"
         ]
         # cf. https://docs.k3s.io/datastore/ha
         ++ (if isServer then [
