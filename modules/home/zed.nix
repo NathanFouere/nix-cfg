@@ -30,6 +30,7 @@
     ];
     userSettings = {
       hour_format = "hour24";
+      window_decorations = "server";
       buffer_font_size = lib.mkForce 13;
       ui_font_size = lib.mkForce 14;
       agent_ui_font_size = 13;
