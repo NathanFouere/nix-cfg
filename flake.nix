@@ -24,10 +24,6 @@
       url = "github:jzbor/nix-sweep";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    microvm = {
-      url = "github:microvm-nix/microvm.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     disko = {
       url = "github:nix-community/disko/latest";
     };
@@ -61,7 +57,6 @@
           inputs.niri.nixosModules.niri
           inputs.agenix.nixosModules.default
           inputs.nix-sweep.nixosModules.default
-          inputs.microvm.nixosModules.host
         ];
       };
 
@@ -95,7 +90,6 @@
           ./hosts/thinkcentre-1/configuration.nix
           inputs.home-manager.nixosModules.home-manager
           inputs.agenix.nixosModules.default
-          inputs.microvm.nixosModules.host
           inputs.nix-sweep.nixosModules.default
           inputs.disko.nixosModules.disko
         ];
@@ -107,7 +101,6 @@
           ./hosts/thinkcentre-2/configuration.nix
           inputs.home-manager.nixosModules.home-manager
           inputs.agenix.nixosModules.default
-          inputs.microvm.nixosModules.host
           inputs.nix-sweep.nixosModules.default
           inputs.disko.nixosModules.disko
         ];

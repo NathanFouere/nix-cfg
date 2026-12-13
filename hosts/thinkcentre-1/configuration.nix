@@ -15,7 +15,7 @@
     ../../modules/system/common/open-ssh.nix
     ../../modules/system/common/ssh-client.nix
     ../../modules/system/common/tailscale.nix
-    ../../modules/system/server/vm/vm-k3s-server-n-client.nix
+    ../../modules/system/server/k3s.nix
     ../../modules/system/server/zfs.nix
     ../../modules/system/server/nfs-server.nix
     ../../modules/system/server/cloudflared.nix
@@ -26,7 +26,8 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "thinkcentre-1";
-  custom.k3s.masterNodeAddr = "192.168.1.211";
+  custom.k3s.role = "server";
+  custom.k3s.masterNodeAddr = "192.168.1.210";
 
   # cf . https://microvm-nix.github.io/microvm.nix/simple-network.html
   systemd.network.networks."10-lan" = {

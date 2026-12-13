@@ -1,28 +1,20 @@
 #!/usr/bin/env bash
 
 # Vibecoded :-(
-# Script to fetch k3s kubeconfig from k3s-s VM and set local ~/.kube/config
+# Fetch the k3s kubeconfig from thinkcentre-1 (k3s server) and set local ~/.kube/config
 
-# Configuration from NixOS modules
 THINKCENTRE_HOST="admin@thinkcentre-1"
-K3S_VM_NAME="vm-k3s-s"
-K3S_SERVER_IP="192.168.1.211"
 KUBECONFIG_LOCAL_PATH="$HOME/.kube/config"
 KUBECONFIG_PATH="/etc/rancher/k3s/k3s.yaml"
 
-echo "Fetching k3s kubeconfig from $THINKCENTRE_HOST/$K3S_VM_NAME..."
-
-# Create local kube directory if needed
 mkdir -p "$HOME/.kube"
 
-# SSH to thinkcentre-1 then to k3s-s VM and fetch kubeconfig
-echo "Copying k3s.yaml from $K3S_VM_NAME VM..."
-ssh "$THINKCENTRE_HOST" "ssh  root@$K3S_SERVER_IP 'cat $KUBECONFIG_PATH'" > "$KUBECONFIG_LOCAL_PATH"
+echo "Copying k3s.yaml from $THINKCENTRE_HOST..."
+ssh "$THINKCENTRE_HOST" "sudo cat $KUBECONFIG_PATH" > "$KUBECONFIG_LOCAL_PATH"
 
 # The kubeconfig keeps server: https://127.0.0.1:6443, the API is reached through the
 # k3s-api-tunnel user service (cf . modules/system/normal/k8s-management.nix)
 
-# Set proper permissions
 chmod 600 "$KUBECONFIG_LOCAL_PATH"
 
 echo "Kubeconfig saved to $KUBECONFIG_LOCAL_PATH"

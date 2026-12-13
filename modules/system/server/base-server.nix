@@ -11,7 +11,6 @@
     networking.useDHCP = false;
 
     environment.systemPackages = with pkgs; [
-      cloud-hypervisor
       iproute2
     ];
   };

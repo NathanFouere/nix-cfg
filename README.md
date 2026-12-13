@@ -53,13 +53,6 @@ Connect to the host "tour" and run the following command to run opencode with ol
 ollama launch opencode
 ```
 
-## Cloud-Hypervisor
-
-To ping a running vm from the host:
-```bash
-sudo ch-remote --api-socket /var/lib/microvms/{{vm-name}}/{{vm-name}}.sock ping
-```
-
 ## Get the K3S conf
 
 ```bash

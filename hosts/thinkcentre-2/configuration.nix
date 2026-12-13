@@ -12,7 +12,7 @@
     ../../modules/system/server/agenix.nix
     ../../modules/system/common/github-cli.nix
     ../../modules/system/common/cleanup.nix
-    ../../modules/system/server/vm/vm-k3s-client.nix
+    ../../modules/system/server/k3s.nix
     ../../modules/system/server/nfs-client.nix
     ../../modules/system/common/open-ssh.nix
     ../../modules/system/common/ssh-client.nix
@@ -20,6 +20,8 @@
   ];
 
   networking.hostName = "thinkcentre-2";
+  custom.k3s.role = "agent";
+  custom.k3s.masterNodeAddr = "192.168.1.210";
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -61,7 +63,6 @@
     description = "Admin User";
     extraGroups = [
       "wheel"
-      "kvm"
     ];
   };
 

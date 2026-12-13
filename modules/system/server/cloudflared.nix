@@ -1,15 +1,9 @@
 {
   config,
-  lib,
   ...
 }:
 
 {
-  options.custom.k3s.masterNodeAddr = lib.mkOption {
-    type = lib.types.str;
-    description = "IP address of the k3s master node";
-  };
-
   config = {
     services.cloudflared = {
       enable = true;

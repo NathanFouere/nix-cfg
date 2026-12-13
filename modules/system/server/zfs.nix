@@ -21,6 +21,9 @@
   config = {
     boot.supportedFilesystems = [ "zfs" ];
     boot.zfs.forceImportRoot = false;
+    # Limit the ARC to 3 GiB (default: almost all the RAM), k3s runs on the same host
+    # cf . https://openzfs.github.io/openzfs-docs/Performance%20and%20Tuning/Module%20Parameters.html#zfs-arc-max
+    boot.kernelParams = [ "zfs.zfs_arc_max=${toString (3 * 1024 * 1024 * 1024)}" ];
     networking.hostId = config.custom.zfs.hostId;
 
     services.zfs.autoScrub = {
