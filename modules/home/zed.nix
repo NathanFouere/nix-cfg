@@ -74,7 +74,7 @@
       };
       toolbar = {
         breadcrumbs = false;
-        quick_actions = false;
+        quick_actions = true;
         selections_menu = false;
       };
       centered_layout = {
