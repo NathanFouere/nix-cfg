@@ -56,6 +56,13 @@
       enableMcpIntegration = true;
       # Claude Code modifie lui-même settings.json
       mutableSettings = true;
+      settings = {
+        language = "french";
+        voice = {
+          enabled = true;
+          mode = "tap";
+        };
+      };
     };
 
     programs.opencode.agents = {
