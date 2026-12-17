@@ -291,28 +291,13 @@
         focus-ring.enable = false;
         border = {
           enable = true;
-          width = 3;
-          active.gradient = {
-            from = colors.base0D;
-            to = colors.base0E;
-            angle = 45;
-            relative-to = "workspace-view";
-          };
-          inactive.color = colors.base02;
+          width = 1;
+          active.color = colors.base04;
+          inactive.color = colors.base01;
           urgent.color = colors.base08;
         };
 
-        shadow = {
-          enable = true;
-          softness = 30;
-          spread = 4;
-          offset = {
-            x = 0;
-            y = 6;
-          };
-          color = "#00000090";
-          inactive-color = "#00000050";
-        };
+        shadow.enable = false;
 
         tab-indicator = {
           hide-when-single-tab = true;
@@ -320,17 +305,17 @@
           width = 4;
           corner-radius = 4;
           gap = 6;
-          active.color = colors.base0D;
+          active.color = colors.base05;
           inactive.color = colors.base03;
         };
 
-        insert-hint.display.color = "${colors.base0D}80";
+        insert-hint.display.color = "${colors.base04}80";
       };
 
       overview = {
         zoom = 0.5;
         backdrop-color = colors.base00;
-        workspace-shadow.enable = true;
+        workspace-shadow.enable = false;
       };
 
       animations.window-open.kind.spring = {

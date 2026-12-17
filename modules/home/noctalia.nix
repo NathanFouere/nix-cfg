@@ -15,25 +15,25 @@
 
     settings = {
       shell = {
-        corner_radius_scale = 1.0;
-        shadow.alpha = 0.6;
+        corner_radius_scale = 0.4;
+        shadow.alpha = 0.3;
         panel = {
-          transparency_mode = "glass";
-          border_color = "primary";
+          transparency_mode = "solid";
+          border_color = "outline_variant";
           launcher_placement = "floating";
           control_center_placement = "floating";
         };
-        launcher.app_grid = true;
+        launcher.app_grid = false;
       };
 
-      # Floating, rounded bar detached from the screen edges
       bar.default = {
         thickness = 28;
         margin_ends = 8;
         margin_edge = 4;
-        radius = 14;
-        compositor_blur = true;
-        capsule = true;
+        radius = 6;
+        compositor_blur = false;
+        shadow = false;
+        capsule = false;
         auto_hide = true;
         show_on_workspace_switch = false;
         reserve_space = false;
@@ -47,26 +47,19 @@
       wallpaper = {
         enabled = true;
         default.path = "${config.stylix.image}";
-        transition = [
-          "disc"
-          "honeycomb"
-          "melt"
-        ];
+        transition = [ "fade" ];
       };
 
-      backdrop = {
-        enabled = true;
-        blur_intensity = 0.6;
-      };
+      backdrop.enabled = false;
 
       lockscreen.blurred_desktop = true;
 
       calendar.enabled = true;
 
-      notification.border_color = "primary";
+      notification.border_color = "outline_variant";
       osd = {
         position = "bottom_center";
-        border_color = "primary";
+        border_color = "outline_variant";
       };
     };
   };
