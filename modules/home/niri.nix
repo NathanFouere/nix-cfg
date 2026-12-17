@@ -288,9 +288,8 @@
         ];
         default-column-width.proportion = 1.0 / 2.0;
 
-        # Gradient ring around the focused window, replaces stylix's flat border
-        border.enable = false;
-        focus-ring = {
+        focus-ring.enable = false;
+        border = {
           enable = true;
           width = 3;
           active.gradient = {

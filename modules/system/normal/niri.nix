@@ -23,9 +23,7 @@
       gvfs.enable = true;
 
       displayManager = {
-        gdm = {
-          enable = true;
-        };
+        regreet.enable = true;
         defaultSession = "niri";
       };
       xserver = {
@@ -35,6 +33,11 @@
           variant = "azerty";
         };
       };
+    };
+
+    environment.sessionVariables = {
+      XKB_DEFAULT_LAYOUT = "fr";
+      XKB_DEFAULT_VARIANT = "azerty";
     };
 
     xdg.portal.extraPortals = with pkgs; [
