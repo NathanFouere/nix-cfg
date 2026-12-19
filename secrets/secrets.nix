@@ -50,16 +50,6 @@ in
     tour
     laptop-travail
   ];
-  "zimbra-password.age".publicKeys = [
-    laptop
-    tour
-    laptop-travail
-  ];
-  "noctalia-zimbra-account.age".publicKeys = [
-    laptop
-    tour
-    laptop-travail
-  ];
   "zotero-api-key.age".publicKeys = [
     laptop
     tour
