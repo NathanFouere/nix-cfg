@@ -48,18 +48,6 @@
       pkgs = import nixpkgs { inherit system; };
     in
     {
-      nixosConfigurations.tour = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs nixpkgs; };
-        modules = [
-          ./hosts/tour/configuration.nix
-          inputs.home-manager.nixosModules.home-manager
-          inputs.stylix.nixosModules.stylix
-          inputs.niri.nixosModules.niri
-          inputs.agenix.nixosModules.default
-          inputs.nix-sweep.nixosModules.default
-        ];
-      };
-
       nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs nixpkgs; };
         modules = [
@@ -84,7 +72,7 @@
         ];
       };
 
-      nixosConfigurations.thinkcentre-1 =nixpkgs.lib.nixosSystem {
+      nixosConfigurations.thinkcentre-1 = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs nixpkgs; };
         modules = [
           ./hosts/thinkcentre-1/configuration.nix

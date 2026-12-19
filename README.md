@@ -46,13 +46,6 @@ nix flake update
 sudo nixos-rebuild switch --flake .#<host>
 ```
 
-## Ollama / Opencode
-
-Connect to the host "tour" and run the following command to run opencode with ollama
-```bash
-ollama launch opencode
-```
-
 ## Get the K3S conf
 
 ```bash
