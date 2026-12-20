@@ -21,6 +21,7 @@ Personal NixOS configuration (flakes + home-manager). Comments in code are in En
 - Secrets: agenix, used inline as `$(cat ${config.age.secrets.<name>.path})` in a small `writeShellScript` (see `modules/system/common/tailscale.nix`).
 - Check option names against the pinned version (nixos MCP, or the flake input's source) — don't guess.
 - Add a short comment with a link when an option comes from upstream docs, like the existing modules do.
+- No comments that just restate the code: if the option name is self-explanatory, don't comment it. Only comment the non-obvious (a why, a workaround, a doc link).
 - You may run `sudo nixos-rebuild switch --flake .#<host>` on the local machine to apply a change. Never commit or deploy to the servers unless asked.
 
 ## Validate a change

@@ -13,7 +13,7 @@
   stylix.enable = true;
   stylix.targets.qt.enable = true;
   stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/vesper.yaml";
-  stylix.image = ../../../assets/wallpaper/la-chinoise.jpg;
+  stylix.image = ../../../assets/wallpaper/situ.png;
   stylix.polarity = "dark";
   stylix.cursor = {
     package = pkgs.bibata-cursors;

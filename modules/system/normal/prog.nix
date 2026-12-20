@@ -17,6 +17,7 @@
       tlaps
       texliveFull
       iperf3
+      android-tools
       go
       gcc
       zotero

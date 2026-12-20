@@ -50,6 +50,8 @@
         transition = [ "fade" ];
       };
 
+      audio.enable_overdrive = true;
+
       backdrop.enabled = false;
 
       lockscreen.blurred_desktop = true;
