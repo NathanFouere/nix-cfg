@@ -98,6 +98,17 @@
         };
       };
       base_keymap = "VSCode";
+      lsp = {
+        nil = {
+          settings = {
+            nix = {
+              flake = {
+                autoArchive = true;
+              };
+            };
+          };
+        };
+      };
       agent_servers = {
         "OpenCode" = {
           command = "opencode";
