@@ -153,6 +153,8 @@ in
                   namespacePolicy:
                     from: All
                   mode: Terminate
+                  certificateRefs:
+                    - name: nathan-fouere-com-tls
 
             # Enable Observability
             logs:
