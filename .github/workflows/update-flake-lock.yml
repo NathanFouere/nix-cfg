@@ -16,9 +16,40 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: DeterminateSystems/determinate-nix-action@v3
+      - uses: DeterminateSystems/magic-nix-cache-action@main
       - uses: DeterminateSystems/update-flake-lock@main
+        id: update
         with:
           pr-title: "chore(flakes): update inputs"
           pr-labels: |
             dependencies
             automated
+
+      # A PR opened with GITHUB_TOKEN doesn't trigger ci-cd.yml, so the same checks run here
+      # before merging. cf . https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication#using-the-github_token-in-a-workflow
+      - name: Checkout PR branch
+        if: steps.update.outputs.pull-request-operation == 'created' || steps.update.outputs.pull-request-operation == 'updated'
+        uses: actions/checkout@v7
+        with:
+          ref: update_flake_lock_action
+
+      - name: Check Nixpkgs inputs
+        if: steps.update.outputs.pull-request-operation == 'created' || steps.update.outputs.pull-request-operation == 'updated'
+        uses: DeterminateSystems/flake-checker-action@main
+        with:
+          fail-mode: true
+
+      - name: Nix fmt
+        if: steps.update.outputs.pull-request-operation == 'created' || steps.update.outputs.pull-request-operation == 'updated'
+        run: nix run nixpkgs#nixfmt -- -c **/*.nix
+
+      - name: Flake check
+        if: steps.update.outputs.pull-request-operation == 'created' || steps.update.outputs.pull-request-operation == 'updated'
+        run: nix flake check
+
+      # The hosts pick up the new flake.lock with system.autoUpgrade (modules/system/common/auto-upgrade.nix)
+      - name: Merge PR
+        if: steps.update.outputs.pull-request-operation == 'created' || steps.update.outputs.pull-request-operation == 'updated'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge ${{ steps.update.outputs.pull-request-number }} --squash --delete-branch
