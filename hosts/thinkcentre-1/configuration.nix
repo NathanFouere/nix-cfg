@@ -12,6 +12,7 @@
     ../../modules/system/server/agenix.nix
     ../../modules/system/common/github-cli.nix
     ../../modules/system/common/cleanup.nix
+    ../../modules/system/common/auto-upgrade.nix
     ../../modules/system/common/open-ssh.nix
     ../../modules/system/common/ssh-client.nix
     ../../modules/system/common/tailscale.nix

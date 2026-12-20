@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/system/common/auto-upgrade.nix
   ];
 
   networking.hostName = "raspberry-pi3-1";

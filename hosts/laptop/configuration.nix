@@ -18,6 +18,7 @@
     ../../modules/system/common/shared-secrets.nix
     ../../modules/system/common/github-cli.nix
     ../../modules/system/common/cleanup.nix
+    ../../modules/system/common/auto-upgrade.nix
     ../../modules/system/normal/deploy.nix
     ../../modules/system/normal/k8s-management.nix
     ../../modules/system/common/open-ssh.nix

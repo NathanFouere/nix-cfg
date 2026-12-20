@@ -12,6 +12,7 @@
     ../../modules/system/server/agenix.nix
     ../../modules/system/common/github-cli.nix
     ../../modules/system/common/cleanup.nix
+    ../../modules/system/common/auto-upgrade.nix
     ../../modules/system/server/k3s.nix
     ../../modules/system/server/nfs-client.nix
     ../../modules/system/common/open-ssh.nix
