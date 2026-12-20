@@ -43,6 +43,9 @@
         nixos.command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
 
         context7.command = "${pkgs.context7-mcp}/bin/context7-mcp";
+
+        # cf. https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare
+        cloudflare.url = "https://mcp.cloudflare.com/mcp";
       };
     };
 
