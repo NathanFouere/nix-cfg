@@ -28,8 +28,11 @@
       "helm"
       "opencode"
     ];
+    mutableUserSettings = false;
+    mutableUserKeymaps = false;
     userSettings = {
       hour_format = "hour24";
+      cli_default_open_behavior = "existing_window";
       window_decorations = "server";
       buffer_font_size = lib.mkForce 13;
       ui_font_size = lib.mkForce 14;
@@ -107,6 +110,17 @@
               };
             };
           };
+        };
+      };
+      agent = {
+        default_profile = "ask";
+        default_model = {
+          provider = "Z.ai";
+          model = "glm-5.3";
+          enable_thinking = false;
+        };
+        sandbox_permissions = {
+          network_hosts = [ "api.github.com" ];
         };
       };
       agent_servers = {
