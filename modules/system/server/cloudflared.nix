@@ -24,6 +24,7 @@
               "anki.nathan-fouere.com" = k3sBackend;
               "calibre.nathan-fouere.com" = k3sBackend;
               "chat.nathan-fouere.com" = k3sBackend;
+              "ckikadit.nathan-fouere.com" = k3sBackend;
             };
         };
       };
