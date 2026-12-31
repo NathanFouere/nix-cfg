@@ -22,7 +22,6 @@
       gcc
       zotero
       graphviz
-      drawio
     ];
   };
 }

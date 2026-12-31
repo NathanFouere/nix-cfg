@@ -9,6 +9,7 @@
       vesktop
       steam
       signal-desktop
+      halloy
       postman
       obs-studio
       proton-vpn
